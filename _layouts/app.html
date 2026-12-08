@@ -1,0 +1,52 @@
+---
+layout: default
+---
+<article class="product">
+  <header class="product-hero">
+    {% if page.icon and page.icon != "" %}
+      <img src="{{ page.icon }}" alt="{{ page.name | default: page.title | escape }} icon" width="72" height="72">
+    {% endif %}
+    {% if page.status == "live" %}
+      <p class="status">Available</p>
+    {% elsif page.status == "coming-soon" %}
+      <p class="status">Not yet on the stores</p>
+    {% endif %}
+    <h1>{{ page.name | default: page.title | escape }}</h1>
+    {% if page.tagline and page.tagline != "" %}
+      <p class="lede">{{ page.tagline | escape }}</p>
+    {% endif %}
+    <div class="stores">
+      {% if page.google_play and page.google_play != "" %}
+        <a class="badge" href="{{ page.google_play | escape }}">
+          <span class="badge-kicker">Get it on</span>
+          <span class="badge-name">Google Play</span>
+        </a>
+      {% else %}
+        <p class="badge badge-pending">
+          <span class="badge-kicker">Link to be added</span>
+          <span class="badge-name">Google Play</span>
+        </p>
+      {% endif %}
+      {% if page.app_store and page.app_store != "" %}
+        <a class="badge" href="{{ page.app_store | escape }}">
+          <span class="badge-kicker">Download on the</span>
+          <span class="badge-name">App Store</span>
+        </a>
+      {% else %}
+        <p class="badge badge-pending">
+          <span class="badge-kicker">Link to be added</span>
+          <span class="badge-name">App Store</span>
+        </p>
+      {% endif %}
+    </div>
+  </header>
+  {% if page.disclaimer and page.disclaimer != "" %}
+    <aside class="disclaimer">
+      <p>{{ page.disclaimer | escape }}</p>
+    </aside>
+  {% endif %}
+  {% include product-nav.html %}
+  <div class="prose">
+    {{ content }}
+  </div>
+</article>

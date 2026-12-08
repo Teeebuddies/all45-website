@@ -1,0 +1,55 @@
+# ALL45 website. GitHub Pages builds this with Jekyll. Do not add a .nojekyll file.
+title: ALL45
+description: "ALL45 PTY LTD builds simple, privacy-first mobile apps."
+url: https://all45.com
+baseurl: ""
+lang: en-AU
+timezone: Australia/Sydney
+
+# GitHub Pages would otherwise apply the Primer theme.
+theme: null
+
+markdown: kramdown
+# Leave apostrophes as typed so the Google API sentence is not rewritten.
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+strict_front_matter: true
+
+company:
+  legal_name: "ALL45 PTY LTD"
+  abn: "34 678 811 179"
+  acn: "678 811 179"
+  office: "[ADDRESS TO CONFIRM]"
+  country: "Australia"
+  email: contact@all45.com
+
+collections:
+  apps:
+    output: true
+    permalink: /:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: pages
+    values:
+      layout: page
+  - scope:
+      path: ""
+      type: apps
+    values:
+      layout: app
+
+plugins:
+  - jekyll-sitemap
+
+include:
+  - ".well-known"
+
+exclude:
+  - README.md
+  - privacy-policy.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules

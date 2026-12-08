@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://all45.com/sitemap.xml

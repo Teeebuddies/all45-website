@@ -1,0 +1,19 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-name">{{ site.company.legal_name }}</p>
+    {% include company-details.html %}
+    <nav aria-label="Footer">
+      <ul class="footer-nav">
+        <li><a href="/">Home</a></li>
+        <li><a href="/apps/">Apps</a></li>
+        <li><a href="/support/">Support</a></li>
+        {% assign footer_apps = site.apps | sort: "name" %}
+        {% for app in footer_apps %}
+          <li><a href="/{{ app.slug }}/privacy/">{{ app.name | escape }} privacy</a></li>
+          <li><a href="/{{ app.slug }}/support/">{{ app.name | escape }} support</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+    <p class="copyright">© {{ site.time | date: "%Y" }} {{ site.company.legal_name }}</p>
+  </div>
+</footer>

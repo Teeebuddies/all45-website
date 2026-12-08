@@ -1,0 +1,23 @@
+---
+layout: page
+title: Support
+description: "Contact ALL45 PTY LTD and open the support page or privacy policy for each app."
+permalink: /support/
+---
+
+<p>For company questions, use the email below. For an app, open that app's support page.</p>
+{% include company-details.html %}
+<h2>Apps</h2>
+{% assign listed = site.apps | sort: "name" %}
+{% if listed.size == 0 %}
+  <p>No apps are listed yet.</p>
+{% else %}
+  <ul class="support-list">
+    {% for app in listed %}
+      <li>
+        <p><a href="/{{ app.slug }}/">{{ app.name | escape }}</a>{% if app.tagline and app.tagline != "" %} — {{ app.tagline | escape }}{% endif %}</p>
+        <p class="support-links"><a href="/{{ app.slug }}/support/">Support</a> <a href="/{{ app.slug }}/privacy/">Privacy</a></p>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

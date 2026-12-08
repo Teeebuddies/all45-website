@@ -1,0 +1,37 @@
+---
+layout: default
+title: "ALL45 PTY LTD builds simple, privacy-first mobile apps"
+description: "ALL45 PTY LTD builds simple, privacy-first mobile apps. See our apps and how to contact the company."
+permalink: /
+body_class: home
+---
+
+<section class="hero">
+  <h1>ALL45 PTY LTD builds simple, privacy-first mobile apps</h1>
+</section>
+
+<section class="section" aria-labelledby="what-we-do">
+  <h2 id="what-we-do">What we do</h2>
+  <p>Each app has its own page, its own privacy policy, and its own support page.</p>
+</section>
+
+<section class="section" aria-labelledby="apps-heading">
+  <h2 id="apps-heading">Apps</h2>
+  {% assign listed = site.apps | sort: "name" %}
+  {% if listed.size == 0 %}
+    <p>No apps are listed yet.</p>
+  {% else %}
+    <div class="cards">
+      {% for app in listed %}
+        {% include product-card.html app=app heading="h3" %}
+      {% endfor %}
+    </div>
+  {% endif %}
+  <p class="section-link"><a href="/apps/">All apps</a></p>
+</section>
+
+<section class="section" aria-labelledby="contact-heading">
+  <h2 id="contact-heading">Contact</h2>
+  <p>For questions about an app, use its <a href="/support/">support page</a>.</p>
+  {% include company-details.html %}
+</section>

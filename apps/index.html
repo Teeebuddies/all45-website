@@ -1,0 +1,18 @@
+---
+layout: page
+title: Apps
+description: "Apps from ALL45 PTY LTD. Each product has its own page, privacy policy, and support page."
+permalink: /apps/
+---
+
+<p>Each app has its own page, its own privacy policy, and its own support page.</p>
+{% assign listed = site.apps | sort: "name" %}
+{% if listed.size == 0 %}
+  <p>No apps are listed yet.</p>
+{% else %}
+  <div class="cards">
+    {% for app in listed %}
+      {% include product-card.html app=app heading="h2" %}
+    {% endfor %}
+  </div>
+{% endif %}

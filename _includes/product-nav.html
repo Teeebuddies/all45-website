@@ -1,0 +1,16 @@
+{% assign active_app = nil %}
+{% if page.collection == "apps" %}
+  {% assign active_app = page %}
+{% elsif page.app_slug %}
+  {% assign nav_matches = site.apps | where: "slug", page.app_slug %}
+  {% assign active_app = nav_matches | first %}
+{% endif %}
+{% if active_app %}
+<nav class="product-nav" aria-label="{{ active_app.name | escape }}">
+  <a href="{{ active_app.url }}"{% if page.url == active_app.url %} aria-current="page"{% endif %}>Overview</a>
+  {% assign privacy_url = "/" | append: active_app.slug | append: "/privacy/" %}
+  {% assign support_url = "/" | append: active_app.slug | append: "/support/" %}
+  <a href="{{ privacy_url }}"{% if page.url == privacy_url %} aria-current="page"{% endif %}>Privacy</a>
+  <a href="{{ support_url }}"{% if page.url == support_url %} aria-current="page"{% endif %}>Support</a>
+</nav>
+{% endif %}

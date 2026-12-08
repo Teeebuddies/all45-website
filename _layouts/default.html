@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+{% include head.html %}
+{% assign active_app = nil %}
+{% if page.collection == "apps" %}
+  {% assign active_app = page %}
+{% elsif page.app_slug %}
+  {% assign active_matches = site.apps | where: "slug", page.app_slug %}
+  {% assign active_app = active_matches | first %}
+{% endif %}
+<body{% if page.body_class %} class="{{ page.body_class | escape }}"{% endif %}{% if active_app and active_app.accent %} style="--accent: {{ active_app.accent | escape }}; --accent-soft: {{ active_app.accent_soft | default: '#f4f1ee' | escape }};"{% endif %}>
+  <a class="skip-link" href="#content">Skip to content</a>
+  {% include header.html %}
+  <main id="content" class="wrap" tabindex="-1">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+</body>
+</html>
