@@ -264,6 +264,25 @@ h2 {
   margin-top: 1rem;
 }
 
+a.website-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.65rem 1.1rem;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+}
+
+a.website-link:hover,
+a.website-link:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
 .badge {
   display: inline-flex;
   flex-direction: column;

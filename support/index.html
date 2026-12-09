@@ -1,22 +1,32 @@
 ---
 layout: page
 title: Support
-description: "Contact ALL45 PTY LTD and open the support page or privacy policy for each app."
+description: "Contact ALL45 PTY LTD and open support for each product."
 permalink: /support/
 ---
 
-<p>For company questions, use the email below. For an app, open that app's support page.</p>
+<p>For company questions, email <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>. For Ovella, open its support page. For Toolsbucket, open its page on this site.</p>
 {% include company-details.html %}
-<h2>Apps</h2>
+<h2>Products</h2>
 {% assign listed = site.apps | sort: "name" %}
 {% if listed.size == 0 %}
-  <p>No apps are listed yet.</p>
+  <p>No products are listed yet.</p>
 {% else %}
   <ul class="support-list">
     {% for app in listed %}
       <li>
         <p><a href="/{{ app.slug }}/">{{ app.name | escape }}</a>{% if app.tagline and app.tagline != "" %} — {{ app.tagline | escape }}{% endif %}</p>
-        <p class="support-links"><a href="/{{ app.slug }}/support/">Support</a> <a href="/{{ app.slug }}/privacy/">Privacy</a></p>
+        <p class="support-links">
+          {% if app.type == "website" %}
+            <a href="/{{ app.slug }}/">Product page</a>
+            {% if app.website_url and app.website_url != "" %}
+              <a href="{{ app.website_url }}" target="_blank" rel="noopener">Website</a>
+            {% endif %}
+          {% else %}
+            <a href="/{{ app.slug }}/support/">Support</a>
+            <a href="/{{ app.slug }}/privacy/">Privacy</a>
+          {% endif %}
+        </p>
       </li>
     {% endfor %}
   </ul>

@@ -1,17 +1,25 @@
 <footer class="site-footer">
   <div class="wrap">
     <p class="footer-name">{{ site.company.legal_name }}</p>
-    {% include company-details.html %}
+    <dl class="legal">
+      <div>
+        <dt>ABN</dt>
+        <dd>{{ site.company.abn }}</dd>
+      </div>
+      <div>
+        <dt>ACN</dt>
+        <dd>{{ site.company.acn }}</dd>
+      </div>
+      <div>
+        <dt>Email</dt>
+        <dd><a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a></dd>
+      </div>
+    </dl>
     <nav aria-label="Footer">
       <ul class="footer-nav">
         <li><a href="/">Home</a></li>
         <li><a href="/apps/">Apps</a></li>
         <li><a href="/support/">Support</a></li>
-        {% assign footer_apps = site.apps | sort: "name" %}
-        {% for app in footer_apps %}
-          <li><a href="/{{ app.slug }}/privacy/">{{ app.name | escape }} privacy</a></li>
-          <li><a href="/{{ app.slug }}/support/">{{ app.name | escape }} support</a></li>
-        {% endfor %}
       </ul>
     </nav>
     <p class="copyright">© {{ site.time | date: "%Y" }} {{ site.company.legal_name }}</p>

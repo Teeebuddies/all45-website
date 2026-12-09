@@ -1,0 +1,11 @@
+{% assign item = include.product %}
+{% assign kind = item.type | default: "mobile-app" %}
+{% if kind == "website" and item.status == "live" %}
+  <p class="status">Website</p>
+{% elsif kind == "website" %}
+  <p class="status">Website coming soon</p>
+{% elsif item.status == "coming-soon" %}
+  <p class="status">Android and iOS apps coming soon</p>
+{% elsif item.status == "live" %}
+  <p class="status">Available</p>
+{% endif %}

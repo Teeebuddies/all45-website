@@ -8,9 +8,11 @@
 {% if active_app %}
 <nav class="product-nav" aria-label="{{ active_app.name | escape }}">
   <a href="{{ active_app.url }}"{% if page.url == active_app.url %} aria-current="page"{% endif %}>Overview</a>
-  {% assign privacy_url = "/" | append: active_app.slug | append: "/privacy/" %}
-  {% assign support_url = "/" | append: active_app.slug | append: "/support/" %}
-  <a href="{{ privacy_url }}"{% if page.url == privacy_url %} aria-current="page"{% endif %}>Privacy</a>
-  <a href="{{ support_url }}"{% if page.url == support_url %} aria-current="page"{% endif %}>Support</a>
+  {% unless active_app.type == "website" %}
+    {% assign privacy_url = "/" | append: active_app.slug | append: "/privacy/" %}
+    {% assign support_url = "/" | append: active_app.slug | append: "/support/" %}
+    <a href="{{ privacy_url }}"{% if page.url == privacy_url %} aria-current="page"{% endif %}>Privacy</a>
+    <a href="{{ support_url }}"{% if page.url == support_url %} aria-current="page"{% endif %}>Support</a>
+  {% endunless %}
 </nav>
 {% endif %}

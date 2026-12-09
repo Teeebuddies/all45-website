@@ -6,6 +6,7 @@ title: Ovella
 tagline: A simple, calm period tracker
 short_description: Your cycle data stays on your phone. No account is needed. Optional backup goes to your own Google Drive.
 status: coming-soon
+type: mobile-app
 google_play:
 app_store:
 accent: "#8f4d5a"

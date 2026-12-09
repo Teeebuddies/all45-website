@@ -6,39 +6,46 @@ layout: default
     {% if page.icon and page.icon != "" %}
       <img src="{{ page.icon }}" alt="{{ page.name | default: page.title | escape }} icon" width="72" height="72">
     {% endif %}
-    {% if page.status == "live" %}
-      <p class="status">Available</p>
-    {% elsif page.status == "coming-soon" %}
-      <p class="status">Not yet on the stores</p>
-    {% endif %}
+    {% include product-status.html product=page %}
     <h1>{{ page.name | default: page.title | escape }}</h1>
     {% if page.tagline and page.tagline != "" %}
       <p class="lede">{{ page.tagline | escape }}</p>
     {% endif %}
-    <div class="stores">
-      {% if page.google_play and page.google_play != "" %}
-        <a class="badge" href="{{ page.google_play | escape }}">
-          <span class="badge-kicker">Get it on</span>
-          <span class="badge-name">Google Play</span>
-        </a>
-      {% else %}
-        <p class="badge badge-pending">
-          <span class="badge-kicker">Link to be added</span>
-          <span class="badge-name">Google Play</span>
+    {% assign product_type = page.type | default: "mobile-app" %}
+    {% if product_type == "website" %}
+      {% if page.website_url and page.website_url != "" %}
+        <p class="stores">
+          <a class="website-link" href="{{ page.website_url }}" target="_blank" rel="noopener">Open {{ page.name | escape }}</a>
         </p>
       {% endif %}
-      {% if page.app_store and page.app_store != "" %}
-        <a class="badge" href="{{ page.app_store | escape }}">
-          <span class="badge-kicker">Download on the</span>
-          <span class="badge-name">App Store</span>
-        </a>
-      {% else %}
-        <p class="badge badge-pending">
-          <span class="badge-kicker">Link to be added</span>
-          <span class="badge-name">App Store</span>
-        </p>
-      {% endif %}
-    </div>
+      <p>Operated by {{ site.company.legal_name }}.</p>
+      <p>Email <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>.</p>
+    {% else %}
+      <div class="stores">
+        {% if page.google_play and page.google_play != "" %}
+          <a class="badge" href="{{ page.google_play | escape }}">
+            <span class="badge-kicker">Get it on</span>
+            <span class="badge-name">Google Play</span>
+          </a>
+        {% else %}
+          <p class="badge badge-pending">
+            <span class="badge-kicker">Link to be added</span>
+            <span class="badge-name">Google Play</span>
+          </p>
+        {% endif %}
+        {% if page.app_store and page.app_store != "" %}
+          <a class="badge" href="{{ page.app_store | escape }}">
+            <span class="badge-kicker">Download on the</span>
+            <span class="badge-name">App Store</span>
+          </a>
+        {% else %}
+          <p class="badge badge-pending">
+            <span class="badge-kicker">Link to be added</span>
+            <span class="badge-name">App Store</span>
+          </p>
+        {% endif %}
+      </div>
+    {% endif %}
   </header>
   {% if page.disclaimer and page.disclaimer != "" %}
     <aside class="disclaimer">
@@ -46,6 +53,16 @@ layout: default
     </aside>
   {% endif %}
   {% include product-nav.html %}
+  {% if page.tool_categories and page.tool_categories.size > 0 %}
+    <section class="prose" aria-labelledby="categories-heading">
+      <h2 id="categories-heading">Categories</h2>
+      <ul>
+        {% for category in page.tool_categories %}
+          <li>{{ category.name | escape }} ({{ category.count }})</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endif %}
   <div class="prose">
     {{ content }}
   </div>
