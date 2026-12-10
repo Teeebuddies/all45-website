@@ -6,11 +6,7 @@
   {% if include.app.icon and include.app.icon != "" %}
     <img src="{{ include.app.icon }}" alt="{{ include.app.name | escape }} icon" width="48" height="48" loading="lazy">
   {% endif %}
-  {% if include.app.status == "live" %}
-    <p class="status">Available</p>
-  {% elsif include.app.status == "coming-soon" %}
-    <p class="status">Not yet on the stores</p>
-  {% endif %}
+  {% include product-status.html product=include.app %}
   <{{ level }} class="card-title"><a href="/{{ include.app.slug }}/">{{ include.app.name | escape }}</a></{{ level }}>
   {% if include.app.tagline and include.app.tagline != "" %}
     <p>{{ include.app.tagline | escape }}</p>

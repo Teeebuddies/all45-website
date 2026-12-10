@@ -1,6 +1,6 @@
 # ALL45 website. GitHub Pages builds this with Jekyll. Do not add a .nojekyll file.
 title: ALL45
-description: "ALL45 PTY LTD builds simple, privacy-first mobile apps."
+description: "ALL45 PTY LTD is an Australian company that builds simple, practical apps and online tools."
 url: https://all45.com
 baseurl: ""
 lang: en-AU
@@ -39,6 +39,7 @@ defaults:
       type: apps
     values:
       layout: app
+      type: mobile-app
 
 plugins:
   - jekyll-sitemap

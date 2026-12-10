@@ -30,11 +30,11 @@ DNS and the certificate can take a while. Check the live site on `https://all45.
 
 ### Before you announce the site
 
-Replace the placeholders listed at the end of this file. In particular, put the real registered office in `_config.yml` only if you are happy for that address to be public, and replace the AdMob publisher ID in `app-ads.txt`.
+Replace the placeholders listed at the end of this file before you rely on those lines.
 
 ### Testing checklist
 
-- Home, Apps, Support, Ovella, Ovella privacy, and Ovella support all load over HTTPS.
+- Home, Apps, Support, Ovella, Ovella privacy, Ovella support, and Toolsbucket all load over HTTPS.
 - A bad address shows the 404 page.
 - `https://all45.com/app-ads.txt` loads as plain text and is a single line.
 - `https://all45.com/robots.txt` allows crawling and points at the sitemap.
@@ -45,29 +45,33 @@ Replace the placeholders listed at the end of this file. In particular, put the 
 - One `h1` on each page, product icons have alt text, and contrast stays readable.
 - The browser network panel shows no analytics, fonts, or other third-party requests, and the site sets no cookies.
 
-## How to add a new app or game
+## How to add a new app, game, or website
 
-You do not edit the home page. Adding a product file is enough for the card to appear.
+Adding a product file is enough for its card to appear on the home page and the apps page. If the introduction on the home page names products, update that text too.
 
 1. Copy `_templates/new-app.md` to `_apps/<slug>.md`. Example: `_apps/harbor.md` for the URL `/harbor/`.
 2. The filename (without `.md`) must match the `slug` field. Use lowercase letters, numbers, and hyphens.
 3. Fill in the front matter:
    - `name`, `slug`, `title`, `tagline`, `short_description`
    - `status`: `live` or `coming-soon`
-   - `google_play` and `app_store`: leave them empty until you have the real store URLs, then paste the URLs and set `status` to `live`
+   - `type`: `mobile-app` (the default) or `website`
+   - `website_url`: required for a website. The page shows an "Open {name}" button to that address, in a new tab. Store badges are hidden.
+   - `tool_categories`: optional list of `name` and `count` for a website. Do not use the key `categories`. Jekyll overwrites it.
+   - `google_play` and `app_store`: for a mobile app, leave them empty until you have the real store URLs, then paste the URLs and set `status` to `live`. Leave them empty for a website.
    - `accent` and `accent_soft`: quoted hex colours. The accent is used for links and buttons on that product's pages. Choose one that stays readable on white.
    - `icon`: a path such as `/assets/icons/harbor.svg`
    - `description`: the search and link-preview summary
    - `disclaimer`: optional. Leave it as `""` if there is nothing to say.
 4. Replace the body with what the product actually does. Do not invent awards, user numbers, reviews, or features.
 5. Add the icon file under `assets/icons/`. Keep images in this repository. Do not load them from another site.
-6. Copy `_templates/privacy.md` to `<slug>/privacy/index.md`. Set `title`, `description`, `permalink: /<slug>/privacy/`, and `app_slug: <slug>`. Write that product's privacy policy, then delete the `published: false` line.
-7. Copy `_templates/support.md` to `<slug>/support/index.md`. Set the same kind of front matter with `permalink: /<slug>/support/`. Write that product's answers, then delete `published: false`.
-8. In `_apps/<slug>.md`, delete `published: false`.
-9. Commit and push. GitHub Pages rebuilds the site. The new URLs are `/<slug>/`, `/<slug>/privacy/`, and `/<slug>/support/`.
-10. If the product uses AdMob and Google gives you another `app-ads.txt` line, add that line. The publisher ID still has to be your real AdMob ID, not the placeholder.
+6. For a mobile app, copy `_templates/privacy.md` to `<slug>/privacy/index.md`. Set `title`, `description`, `permalink: /<slug>/privacy/`, and `app_slug: <slug>`. Write that product's privacy policy, then delete the `published: false` line.
+7. For a mobile app, copy `_templates/support.md` to `<slug>/support/index.md`. Set the same kind of front matter with `permalink: /<slug>/support/`. Write that product's answers, then delete `published: false`.
+8. For a website, do not copy its privacy policy onto this site. Link to the policy on that product's own site. Do not add `/<slug>/privacy/` or `/<slug>/support/` unless the policy and support text are written for this site.
+9. In `_apps/<slug>.md`, delete `published: false`.
+10. Commit and push. GitHub Pages rebuilds the site. A mobile app is published at `/<slug>/`, `/<slug>/privacy/`, and `/<slug>/support/`. A website is published at `/<slug>/`.
+11. If a mobile app uses AdMob and Google gives you another `app-ads.txt` line, add that line.
 
-Do not rename Ovella's files or change its slug after those URLs are registered in the stores.
+Do not rename Ovella's files or change its slug after those URLs are registered in the stores. Ovella stays at `/ovella/`, `/ovella/privacy/`, and `/ovella/support/`.
 
 ## Each product needs its own privacy policy
 
@@ -81,12 +85,13 @@ Only reuse that sentence when it is true for the new product, and change the pro
 
 ## Placeholders to replace
 
-- `app-ads.txt`: `pub-XXXXXXXXXXXXXXXX` is not a real AdMob publisher ID.
 - Ovella `google_play` and `app_store` are empty. The Google Play and App Store badges are text placeholders until those links exist. This site does not include Google's or Apple's badge images.
-- Registered office in `_config.yml` is `[ADDRESS TO CONFIRM]`.
-- In the steps above, `<my-github-username>` stands in for the account that owns the repository.
+- `assets/icons/toolsbucket.svg` is a monogram placeholder (a rounded square with the letter T). Replace it with the real Toolsbucket logo.
+- On the Toolsbucket page, these addresses are marked `[CONFIRM URL]`: `https://toolsbucket.net/privacy`, `https://toolsbucket.net/terms`, and `https://toolsbucket.net/contact`.
+- On the Toolsbucket page, these lines are marked `[PLACEHOLDER]` until they are checked on Toolsbucket: how files are processed, where data is stored, privacy, security, speed, ads, and tracking.
+- In the publish steps above, `<my-github-username>` stands in for the account that owns the repository.
 - The copy-templates use `your-slug`, `App name`, and `[EFFECTIVE DATE]` until you replace them. Those template files are not published.
 
 Confirm the ACN `678 811 179` against ABN Lookup before you treat it as final. The Ovella privacy policy uses the effective date 9 December 2026. Change that date in `ovella/privacy/index.md` if you want a different one.
 
-`privacy-policy.md` in the root is the original draft. It is excluded from the site. The page that is published is `ovella/privacy/index.md`.
+`privacy-policy.md` in the root is the original draft. It is excluded from the site and still contains `[EFFECTIVE DATE]` and `[YOUR EMAIL]`. The page that is published is `ovella/privacy/index.md`.

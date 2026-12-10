@@ -1,25 +1,30 @@
 ---
 layout: default
-title: "ALL45 PTY LTD builds simple, privacy-first mobile apps"
-description: "ALL45 PTY LTD builds simple, privacy-first mobile apps. See our apps and how to contact the company."
+title: "ALL45 PTY LTD builds simple, practical apps and online tools"
+description: "ALL45 PTY LTD is an Australian company that builds simple, practical apps and online tools, including Ovella and Toolsbucket."
 permalink: /
 body_class: home
 ---
 
 <section class="hero">
-  <h1>ALL45 PTY LTD builds simple, privacy-first mobile apps</h1>
+  <h1>ALL45 PTY LTD</h1>
 </section>
 
 <section class="section" aria-labelledby="what-we-do">
   <h2 id="what-we-do">What we do</h2>
-  <p>Each app has its own page, its own privacy policy, and its own support page.</p>
+  <p>ALL45 PTY LTD is an Australian company that builds simple, practical apps and online tools. Ovella is a simple period tracker, and cycle data stays on the phone. Toolsbucket is a collection of free online tools, and no registration is required. Each product has its own page on this site.</p>
+</section>
+
+<section class="section" aria-labelledby="about-heading">
+  <h2 id="about-heading">About</h2>
+  <p>ALL45 PTY LTD operates Ovella and Toolsbucket. Ovella is a mobile app for Android and iOS, and it is not on the stores yet. Toolsbucket is a website, not a mobile app, at <a href="https://toolsbucket.net">toolsbucket.net</a>. It has 50 tools in 7 categories.</p>
 </section>
 
 <section class="section" aria-labelledby="apps-heading">
-  <h2 id="apps-heading">Apps</h2>
+  <h2 id="apps-heading">Products</h2>
   {% assign listed = site.apps | sort: "name" %}
   {% if listed.size == 0 %}
-    <p>No apps are listed yet.</p>
+    <p>No products are listed yet.</p>
   {% else %}
     <div class="cards">
       {% for app in listed %}
@@ -27,11 +32,24 @@ body_class: home
       {% endfor %}
     </div>
   {% endif %}
-  <p class="section-link"><a href="/apps/">All apps</a></p>
+  <p class="section-link"><a href="/apps/">All products</a></p>
 </section>
 
 <section class="section" aria-labelledby="contact-heading">
   <h2 id="contact-heading">Contact</h2>
-  <p>For questions about an app, use its <a href="/support/">support page</a>.</p>
+  <p>Email <a href="mailto:{{ site.company.email }}">{{ site.company.email }}</a>.</p>
+  <p>For Ovella, use the <a href="/ovella/support/">Ovella support page</a>. For Toolsbucket, use its <a href="/toolsbucket/">page on this site</a>.</p>
   {% include company-details.html %}
 </section>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": {{ site.company.legal_name | jsonify }},
+  "legalName": {{ site.company.legal_name | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "email": {{ site.company.email | jsonify }},
+  "sameAs": ["https://toolsbucket.net"]
+}
+</script>
