@@ -211,7 +211,7 @@ h2 {
 .card img {
   width: 48px;
   height: 48px;
-  border-radius: 12px;
+  border-radius: 6px;
 }
 
 .card-title,
@@ -254,7 +254,7 @@ h2 {
 .product-hero img {
   width: 72px;
   height: 72px;
-  border-radius: 18px;
+  border-radius: 8px;
 }
 
 .stores {

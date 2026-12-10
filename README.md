@@ -86,7 +86,6 @@ Only reuse that sentence when it is true for the new product, and change the pro
 ## Placeholders to replace
 
 - Ovella `google_play` and `app_store` are empty. The Google Play and App Store badges are text placeholders until those links exist. This site does not include Google's or Apple's badge images.
-- `assets/icons/toolsbucket.svg` is a monogram placeholder (a rounded square with the letter T). Replace it with the real Toolsbucket logo.
 - On the Toolsbucket page, these addresses are marked `[CONFIRM URL]`: `https://toolsbucket.net/privacy`, `https://toolsbucket.net/terms`, and `https://toolsbucket.net/contact`.
 - On the Toolsbucket page, these lines are marked `[PLACEHOLDER]` until they are checked on Toolsbucket: how files are processed, where data is stored, privacy, security, speed, ads, and tracking.
 - In the publish steps above, `<my-github-username>` stands in for the account that owns the repository.

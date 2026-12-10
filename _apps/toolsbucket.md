@@ -12,7 +12,7 @@ google_play:
 app_store:
 accent: "#3d4d8f"
 accent_soft: "#eef0f8"
-icon: /assets/icons/toolsbucket.svg
+icon: /assets/icons/toolsbucket.png
 description: "ToolsBucket is a collection of free online productivity tools operated by ALL45 PTY LTD. No registration is required."
 disclaimer: ""
 tool_categories:
